@@ -1,0 +1,10 @@
+{
+  "name": "eat-to-heal-shop",
+  "version": "1.0.0",
+  "description": "Eat to Heal – онлайн магазин за домашна храна с администраторски панел",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}
