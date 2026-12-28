@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eat to Heal – домашно приготвена храна с доставка в София</title>
+<meta name="description" content="Прясно приготвена храна с подбрани съставки в духа на принципите на Антъни Уилям. Без глутен, без мляко, с доставка до адрес в София.">
+<meta name="theme-color" content="#2f5d34">
+<meta property="og:title" content="Eat to Heal – поръчай онлайн">
+<meta property="og:description" content="Домашно приготвено меню. Вкусно, свежо, с любов.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Към менюто</a>
+<div class="announce" id="announce" hidden></div>
+
+<header class="wrap">
+  <div class="hero" id="hero">
+    <img id="heroImg" alt="" hidden>
+    <div class="hero-fallback" id="heroFallback">
+      <div class="ornament" aria-hidden="true"></div>
+      <h1 class="logo" id="shopName">Eat to Heal</h1>
+      <div class="hero-veg" aria-hidden="true">🥬 🫐 🥕 🥒 🌿</div>
+      <div class="ornament" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <section class="info card" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">Форма за поръчки</h2>
+    <p id="tagline" class="muted"></p>
+    <div class="info-grid">
+      <div class="pill" id="deadlinePill"><span class="ico">⏳</span><div><small>Поръчки до</small><b id="deadlineTxt">—</b><span id="countdown" class="cd"></span></div></div>
+      <div class="pill" id="deliveryPill"><span class="ico">🚚</span><div><small>Доставка</small><b id="deliveryTxt">—</b></div></div>
+      <div class="pill"><span class="ico">📞</span><div><small>Контакти</small><b id="contactTxt"></b></div></div>
+    </div>
+    <div class="closed" id="closedMsg" hidden></div>
+  </section>
+</header>
+
+<main class="wrap layout" id="menu">
+  <section class="menu" aria-label="Меню">
+    <div class="menu-head">
+      <h2>Меню</h2>
+      <label class="search"><span class="sr">Търсене</span><input id="q" type="search" placeholder="Търси ястие или съставка…"></label>
+    </div>
+    <div class="chips" id="cats" role="toolbar" aria-label="Категории"></div>
+    <div class="chips small" id="tagFilters" role="toolbar" aria-label="Филтри"></div>
+    <div class="grid" id="grid" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <aside class="side" id="side">
+    <section class="card cart" aria-labelledby="cartTitle">
+      <h2 id="cartTitle">Твоята поръчка</h2>
+      <div id="cartLines"><p class="muted small">Избери количество от менюто или от добавките, за да видиш поръчката си.</p></div>
+      <div id="freeBar" hidden><p class="small" id="freeTxt"></p><div class="bar"><i id="freeFill"></i></div></div>
+      <div class="totals" id="totals"></div>
+    </section>
+
+    <section class="card checkout" id="checkoutCard" aria-labelledby="formTitle">
+      <h2 id="formTitle">Данни за поръчката</h2>
+      <form id="orderForm" novalidate>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="seg" id="methodSeg" hidden>
+          <button type="button" data-m="delivery" class="on">🚚 Доставка</button>
+          <button type="button" data-m="pickup">🏠 Вземане</button>
+        </div>
+        <label>Име и фамилия *<input name="name" autocomplete="name" placeholder="Вашето име" required><em class="err" data-for="name"></em></label>
+        <label>Телефон *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="08X XXX XXXX" required><em class="err" data-for="phone"></em></label>
+        <label>Имейл <span class="muted">(за потвърждение)</span><input name="email" type="email" autocomplete="email" placeholder="name@mail.bg"><em class="err" data-for="email"></em></label>
+        <div id="addrBox"><label>Адрес за доставка *<input name="address" autocomplete="street-address" placeholder="Улица, номер, вход, етаж"><em class="err" data-for="address"></em></label></div>
+        <p class="small muted" id="pickupInfo" hidden></p>
+        <label id="slotBox" hidden>Предпочитан час<select name="slot"></select></label>
+        <fieldset id="payBox"><legend>Плащане</legend></fieldset>
+        <label>Коментар към поръчката<textarea name="comment" rows="3" maxlength="600" placeholder="Допълнителни уточнения, алергени или предпочитания…"></textarea></label>
+        <div class="promo"><input name="promo" placeholder="Промо код" aria-label="Промо код"><button type="button" class="btn ghost" id="promoBtn">Приложи</button></div>
+        <em class="small" id="promoMsg"></em>
+        <label class="check"><input type="checkbox" name="consent"> <span>Съгласен/на съм данните ми да бъдат използвани само за изпълнение на поръчката.</span></label>
+        <em class="err" data-for="consent"></em>
+        <label class="check"><input type="checkbox" name="remember" checked> <span>Запомни данните ми на това устройство</span></label>
+        <div class="form-err" id="formErr" role="alert"></div>
+        <button class="btn" type="submit" id="submitBtn">Изпрати поръчката</button>
+      </form>
+      <div id="success" hidden></div>
+    </section>
+  </aside>
+</main>
+
+<section class="wrap about" id="about">
+  <div class="card"><h2>За нас</h2><p id="aboutText"></p>
+    <ol class="steps"><li><b>Избери</b><span>ястията и добавките от менюто</span></li><li><b>Поръчай</b><span id="stepDeadline">до крайния срок</span></li><li><b>Получи</b><span id="stepDelivery">прясно сготвено до адреса си</span></li></ol>
+  </div>
+  <div class="card"><h2>Често задавани въпроси</h2><div id="faq"></div></div>
+</section>
+
+<footer class="wrap foot">
+  <p>Домашно приготвено меню. Вкусно, свежо, с любов. · <span id="footContacts"></span></p>
+  <a href="/admin" class="admin-link">Администраторски панел</a>
+</footer>
+
+<button class="mbar" id="mbar" type="button" hidden><span id="mbarCount"></span><b id="mbarTotal"></b><span>Към поръчката →</span></button>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>

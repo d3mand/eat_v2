@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админ панел · Eat to Heal</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="box">
+    <div class="brand">🌿 Eat to Heal</div>
+    <h1>Вход за администратор</h1>
+    <label>Парола<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+    <p class="err" id="loginErr"></p>
+    <button class="btn" type="submit">Вход</button>
+    <a href="/" class="small">← Към магазина</a>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="nav" id="nav">
+    <div class="brand">🌿 Eat to Heal <small>админ</small></div>
+    <button data-v="dash" class="on">📊 Табло</button>
+    <button data-v="orders">🧾 Поръчки <span class="cnt" id="newCnt" hidden></span></button>
+    <button data-v="kitchen">👩‍🍳 Кухня</button>
+    <button data-v="delivery">🚚 Доставки</button>
+    <button data-v="products">🥗 Продукти</button>
+    <button data-v="categories">🗂️ Категории</button>
+    <button data-v="promos">🎟️ Промо кодове</button>
+    <button data-v="customers">👥 Клиенти</button>
+    <button data-v="settings">⚙️ Настройки</button>
+    <button data-v="security">🔒 Сигурност и архив</button>
+    <div class="nav-foot"><a href="/" target="_blank" rel="noopener">↗ Виж магазина</a><button id="logout" type="button">Изход</button></div>
+  </aside>
+  <div class="main">
+    <header class="top"><button id="menuBtn" class="ibtn" type="button" aria-label="Меню">☰</button><h1 id="title">Табло</h1><div id="topActions"></div></header>
+    <div id="view" class="view"></div>
+  </div>
+</div>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>
